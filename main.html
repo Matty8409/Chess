@@ -1,0 +1,281 @@
+<div class="board"></div>
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+<script src="content\jquery-3.6.1.min.js"></script>
+<script src="content\jquery-ui.min.js"></script>
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+<style>
+
+    .board {
+
+        display: grid;
+
+        grid-template-columns: repeat(8, 1fr);
+
+        background-color: dodgerblue;
+
+        width: 800px;
+
+        height: 800px;
+
+    }
+
+ 
+
+    .board div {
+
+        aspect-ratio: 1 / 1; /* each cell is square */
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+    }
+
+ 
+
+    .board .space_type_1 {
+
+        background-color: green;
+
+        border: 1px solid black;
+
+        font-size: 30px;
+
+        text-align: center;
+
+    }
+
+ 
+
+    .board .space_type_2 {
+
+        background-color: #90D5FF;
+
+        border: 1px solid black;
+
+        font-size: 30px;
+
+        text-align: center;
+
+    }
+
+ 
+
+    .piece {
+
+        margin: 0;
+
+        font-size: 48px;
+
+        cursor: grab;
+
+        user-select: none;
+
+        pointer-events: auto;
+
+    }
+
+ 
+
+ 
+
+</style>
+
+ 
+
+<script>
+
+ 
+
+ 
+
+    function setupBoard() {
+
+        var body = document.querySelector('.board');
+
+ 
+
+        for (let row = 8; row > 0; row--) {
+
+            for (let col = 0; col < 8; col++) {
+
+ 
+
+                const cell = document.createElement('div');
+
+ 
+
+                const isDark = (row + col) % 2 === 0;
+
+                cell.className = isDark ? 'space_type_1' : 'space_type_2';
+
+ 
+
+                const file = String.fromCharCode(97 + col); // a–h
+
+                const rank = row;                           // 8–1
+
+ 
+
+                cell.id = `${file}${rank}`;                 // e.g. e4
+
+ 
+
+                body.appendChild(cell);
+
+ 
+
+ 
+
+ 
+
+ 
+
+                var spaces = $('div.board').children();
+
+ 
+
+
+ 
+
+
+ 
+
+ 
+
+            }
+
+        }
+        
+        const piece = document.createElement('h1');
+
+        piece.textContent = '♙';
+
+        piece.className = 'piece';
+
+        document.getElementById('a1').appendChild(piece);
+
+
+    }
+
+ 
+
+   
+
+ 
+
+ 
+
+    setupBoard();
+
+ 
+
+ 
+
+ 
+
+    $('.piece').draggable({
+
+        // revert: 'invalid',
+
+        containment: '.board'
+
+    });
+
+ 
+
+    $('.board div').droppable({
+
+        drop: function (event, ui) {
+
+            ui.draggable
+
+                .css({ top: 0, left: 0, position: 'relative' })
+
+                .appendTo(this);
+
+            console.log(this);
+
+        }
+
+ 
+
+    });
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+</script>
